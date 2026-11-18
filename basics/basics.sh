@@ -7,10 +7,13 @@
 # Replace the `{exit}` action with awk code to solve the task.
 
 ## task 1
-awk '{exit}' ./passwd
+awk '
+  BEGIN { FS = ":" }
+  { print $1 }
+' ./passwd
 
 ## task 2
-awk '{exit}' ./passwd
+awk '{ print NR }' ./passwd
 
 ## task 3
 awk '
@@ -23,7 +26,8 @@ awk '
         return text ~ "^"prefix
     }
 
-    {exit}
+    BEGIN { FS = ":" }
+    !startsWith($6, "/root") && !startsWith($6, "/home") { print $0 }
 ' ./passwd
 
 ## task 4
@@ -32,5 +36,6 @@ awk '
         return text ~ "^"prefix
     }
 
-    {exit}
+    BEGIN { FS = ":" }
+    $7 == "/bin/bash" && (startsWith($6, "/root") || startsWith($6, "/home")) { print $0 }
 ' ./passwd
